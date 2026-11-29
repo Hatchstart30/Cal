@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivilEng Workbench — Civil Engineering Task Suite</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="sidebar" aria-label="Engineering Disciplines and Tasks">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">CE</div>
+        <div>
+          <div class="brand-title">CivilEng Workbench</div>
+          <div class="brand-sub">Modular Engineering Suite</div>
+        </div>
+      </div>
+
+      <div class="sidebar-search">
+        <input
+          id="taskSearch"
+          type="search"
+          placeholder="Filter tasks or disciplines..."
+          aria-label="Filter tasks or disciplines"
+        />
+      </div>
+
+      <nav id="disciplineNav" class="discipline-nav"></nav>
+
+      <div class="sidebar-footer">
+        <button id="openLogBtn" class="btn btn-ghost btn-full" type="button">
+          <span>Saved Calculations</span>
+          <span id="logCountBadge" class="badge">0</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workbench Area -->
+    <div class="main-column">
+      <!-- Project Title Block Header -->
+      <header class="project-bar">
+        <div class="project-fields">
+          <label class="meta-field">
+            <span>Project</span>
+            <input id="metaProject" type="text" value="Untitled Civil Project" />
+          </label>
+          <label class="meta-field meta-short">
+            <span>Job No.</span>
+            <input id="metaJobNo" type="text" value="CE-2026-001" />
+          </label>
+          <label class="meta-field meta-short">
+            <span>Engineer</span>
+            <input id="metaEngineer" type="text" placeholder="Initials" value="ENG" />
+          </label>
+          <label class="meta-field meta-short">
+            <span>Code / Std</span>
+            <input id="metaCode" type="text" value="Eurocode / ACI / AASHTO" />
+          </label>
+        </div>
+
+        <div class="toolbar-actions">
+          <div class="unit-switch" role="group" aria-label="Default Unit System">
+            <button id="unitSiBtn" class="unit-btn active" type="button" data-system="SI">SI (Metric)</button>
+            <button id="unitImpBtn" class="unit-btn" type="button" data-system="IMP">US Customary</button>
+          </div>
+          <button id="saveCalcBtn" class="btn btn-secondary" type="button">Save Run</button>
+          <button id="exportMdBtn" class="btn btn-secondary" type="button">Export Sheet</button>
+          <button id="printBtn" class="btn btn-primary" type="button">Print Sheet</button>
+        </div>
+      </header>
+
+      <!-- Print-only Engineering Title Block -->
+      <section class="print-title-block" aria-hidden="true">
+        <div><strong>PROJECT:</strong> <span id="printProject"></span></div>
+        <div><strong>JOB NO.:</strong> <span id="printJobNo"></span></div>
+        <div><strong>ENGINEER:</strong> <span id="printEngineer"></span></div>
+        <div><strong>STANDARD:</strong> <span id="printCode"></span></div>
+        <div><strong>DATE:</strong> <span id="printDate"></span></div>
+      </section>
+
+      <!-- Active Task Content -->
+      <main id="taskViewport" class="task-viewport">
+        <!-- Dynamically rendered by src/app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Saved Calculation Log Drawer -->
+  <div id="logDrawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="logDrawer" class="drawer hidden" aria-label="Saved Calculations Log">
+    <div class="drawer-header">
+      <div>
+        <h2>Saved Calculation Log</h2>
+        <p class="muted">Stored locally in workbench data for project traceability.</p>
+      </div>
+      <button id="closeLogBtn" class="btn btn-ghost" type="button" aria-label="Close log">Close</button>
+    </div>
+    <div id="logList" class="log-list"></div>
+  </aside>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script defer src="app.bundle.js"></script>
+</body>
+</html>
